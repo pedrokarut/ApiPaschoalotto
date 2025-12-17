@@ -5,7 +5,7 @@ namespace APIPaschoalotto.Data
 {
     public class AppDbContext : DbContext
     {
-        DbSet<Produto> Produtos { get; set; }
+        public DbSet<Produto> Produtos { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
