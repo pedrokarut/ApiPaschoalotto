@@ -13,17 +13,19 @@ public class ProdutoController : ControllerBase
 {
 
     private readonly ILogger<ProdutoController> _logger;
-    private List<Produto> _produtos;
-    private AppDbContext _context = new AppDbContext();
+    private AppDbContext _context;
 
-    public ProdutoController(ILogger<ProdutoController> logger)
+    public ProdutoController(ILogger<ProdutoController> logger, AppDbContext context)
     {
         _logger = logger;
+        _context = context;
     }
 
 
+  
+    
     [Authorize]
-    [HttpGet(Name = "Produto")]
+    [HttpGet("/{nome}")]
     public async Task<IActionResult> Get(string nome)
     {
         var prodBuscado = await _context.Produtos.FirstAsync(prod => prod.Nome == nome);
@@ -31,6 +33,20 @@ public class ProdutoController : ControllerBase
             return BadRequest("Produto não encontrado");
         return Ok(prodBuscado);
     }
+    
+   
+    
+    [Authorize]
+    [HttpGet(Name = "Produto")]
+    public async Task<ActionResult<List<Produto>>> GetAll()
+    {
+        var produtos = await _context.Produtos.ToListAsync();
+        if (produtos == null)
+            return BadRequest("Sem produtos");
+
+        return Ok(produtos);
+    }
+    
 
 
     [Authorize]
