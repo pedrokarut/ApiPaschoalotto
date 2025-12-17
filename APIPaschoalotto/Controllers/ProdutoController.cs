@@ -41,8 +41,13 @@ public class ProdutoController : ControllerBase
     public async void Put(Guid id, string nome, string? descricao, decimal preco, int quantidadeEstoque)
     {
         var prodEncontrado = await _context.Produtos.SingleOrDefaultAsync<Produto>(p => p.Id == id);
-        prodEncontrado.AtualizarProduto(nome, descricao, preco, quantidadeEstoque);
-        await _context.SaveChangesAsync();
+
+        if (prodEncontrado != null)
+        {
+            prodEncontrado.AtualizarProduto(nome, descricao, preco, quantidadeEstoque);
+            await _context.SaveChangesAsync();
+        }
+        
     }
 
     [HttpDelete(Name = "Produto")]
