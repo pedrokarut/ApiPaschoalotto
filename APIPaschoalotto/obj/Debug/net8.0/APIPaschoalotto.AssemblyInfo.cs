@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("APIPaschoalotto")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+44a104b5cec1b4438544ebd7d6c2d37cf9ed7c38")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+54e912d603983fc6daa0bde83833394e0a3344ce")]
 [assembly: System.Reflection.AssemblyProductAttribute("APIPaschoalotto")]
 [assembly: System.Reflection.AssemblyTitleAttribute("APIPaschoalotto")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

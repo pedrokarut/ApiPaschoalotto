@@ -1,5 +1,7 @@
 using APIPaschoalotto.Data;
 using APIPaschoalotto.Models;
+using APIPaschoalotto.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -19,26 +21,32 @@ public class ProdutoController : ControllerBase
         _logger = logger;
     }
 
+
+    [Authorize]
     [HttpGet(Name = "Produto")]
-    public async Task<Produto> Get(string nome)
+    public async Task<IActionResult> Get(string nome)
     {
         var prodBuscado = await _context.Produtos.FirstAsync(prod => prod.Nome == nome);
-        return prodBuscado;
+        if (prodBuscado == null)
+            return BadRequest("Produto não encontrado");
+        return Ok(prodBuscado);
     }
 
-    
 
+    [Authorize]
     [HttpPost(Name = "Produto")]
-    public async void Post(string nome, string? descricao, decimal preco, int quantidadeEstoque)
+    public async Task<IActionResult> Post(string nome, string? descricao, decimal preco, int quantidadeEstoque)
     {
         var novoProd = new Produto(nome, descricao, preco, quantidadeEstoque);
         
         await _context.Produtos.AddAsync(novoProd);
         await _context.SaveChangesAsync();
+        return Ok(novoProd);
     }
 
+    [Authorize]
     [HttpPut(Name = "Produto")]
-    public async void Put(Guid id, string nome, string? descricao, decimal preco, int quantidadeEstoque)
+    public async Task<IActionResult> Put(Guid id, string nome, string? descricao, decimal preco, int quantidadeEstoque)
     {
         var prodEncontrado = await _context.Produtos.SingleOrDefaultAsync<Produto>(p => p.Id == id);
 
@@ -46,16 +54,26 @@ public class ProdutoController : ControllerBase
         {
             prodEncontrado.AtualizarProduto(nome, descricao, preco, quantidadeEstoque);
             await _context.SaveChangesAsync();
+            return Ok(prodEncontrado);
         }
-        
+        return BadRequest("Produto não encontrado");
+
     }
 
+    [Authorize]
     [HttpDelete(Name = "Produto")]
-    public async void Delete(Guid id)
+    public async Task<IActionResult> Delete(Guid id)
     {
         var prodEncontrado = await _context.Produtos.SingleOrDefaultAsync<Produto>(p => p.Id == id);
-        _context.Produtos.Remove(prodEncontrado);
-        await _context.SaveChangesAsync();
+        
+        if(prodEncontrado != null)
+        {
+            _context.Produtos.Remove(prodEncontrado);
+            await _context.SaveChangesAsync();
+            return Ok(prodEncontrado);
+        }
+        return BadRequest("Produto não encontrado");
+        
     }
 
     
