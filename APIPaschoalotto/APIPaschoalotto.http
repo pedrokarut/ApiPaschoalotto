@@ -1,0 +1,6 @@
+@APIPaschoalotto_HostAddress = http://localhost:5251
+
+GET {{APIPaschoalotto_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

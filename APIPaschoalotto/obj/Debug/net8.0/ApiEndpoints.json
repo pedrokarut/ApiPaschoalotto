@@ -1,0 +1,23 @@
+[
+  {
+    "ContainingType": "APIPaschoalotto.Controllers.ProdutoController",
+    "Method": "Get",
+    "RelativePath": "Produto",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "APIPaschoalotto.Models.Produto",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ],
+    "EndpointName": "Produto"
+  }
+]
